@@ -1,0 +1,437 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MetaCognixion Design System
+   Color Philosophy: Warm, grounded, professional
+   Palette: Earthy taupes, warm grays, subtle olive accents
+   Tone: Calm, credible, founder-to-founder */
+
+@layer base {
+  :root {
+    /* Primary: Warm charcoal - grounded, professional */
+    --primary: 220 13% 18%;
+    --primary-foreground: 45 29% 97%;
+    
+    /* Background: Warm off-white */
+    --background: 45 29% 97%;
+    --foreground: 220 13% 18%;
+    
+    /* Card: Soft cream */
+    --card: 40 33% 96%;
+    --card-foreground: 220 13% 18%;
+    
+    /* Popover */
+    --popover: 45 29% 97%;
+    --popover-foreground: 220 13% 18%;
+    
+    /* Secondary: Warm taupe */
+    --secondary: 30 15% 90%;
+    --secondary-foreground: 220 13% 25%;
+    
+    /* Muted: Soft warm gray */
+    --muted: 35 12% 92%;
+    --muted-foreground: 220 8% 46%;
+    
+    /* Accent: Subtle olive green - growth, execution */
+    --accent: 85 25% 35%;
+    --accent-foreground: 45 29% 97%;
+    
+    /* Warm accent for CTAs */
+    --warm: 24 75% 50%;
+    --warm-foreground: 45 29% 97%;
+    
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Success */
+    --success: 142 55% 40%;
+    --success-foreground: 0 0% 98%;
+    
+    /* Borders and inputs */
+    --border: 30 15% 85%;
+    --input: 30 15% 88%;
+    --ring: 85 25% 35%;
+    
+    /* Chart colors */
+    --chart-1: 85 25% 35%;
+    --chart-2: 24 75% 50%;
+    --chart-3: 220 13% 45%;
+    --chart-4: 142 55% 40%;
+    --chart-5: 30 25% 55%;
+    
+    /* Spacing and radius */
+    --radius: 0.625rem;
+    
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(180deg, hsl(45 29% 97%) 0%, hsl(35 20% 94%) 100%);
+    --section-gradient: linear-gradient(180deg, hsl(35 20% 94%) 0%, hsl(45 29% 97%) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(220 13% 18% / 0.08);
+    --card-shadow-hover: 0 12px 40px -8px hsl(220 13% 18% / 0.14);
+    --text-shadow-soft: 0 1px 2px hsl(220 13% 18% / 0.05);
+    
+    /* Transitions - Smooth and intentional */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    --primary: 45 15% 90%;
+    --primary-foreground: 220 13% 12%;
+    
+    --background: 220 13% 10%;
+    --foreground: 45 15% 90%;
+    
+    --card: 220 13% 14%;
+    --card-foreground: 45 15% 90%;
+    
+    --popover: 220 13% 12%;
+    --popover-foreground: 45 15% 90%;
+    
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 45 15% 85%;
+    
+    --muted: 220 10% 20%;
+    --muted-foreground: 45 10% 60%;
+    
+    --accent: 85 30% 45%;
+    --accent-foreground: 220 13% 10%;
+    
+    --warm: 24 80% 55%;
+    --warm-foreground: 220 13% 10%;
+    
+    --border: 220 10% 20%;
+    --input: 220 10% 22%;
+    --ring: 85 30% 45%;
+    
+    --hero-gradient: linear-gradient(180deg, hsl(220 13% 10%) 0%, hsl(220 13% 14%) 100%);
+    --section-gradient: linear-gradient(180deg, hsl(220 13% 14%) 0%, hsl(220 13% 10%) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(0 0% 0% / 0.3);
+    --card-shadow-hover: 0 12px 40px -8px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  
+  ::selection {
+    background-color: hsl(var(--accent) / 0.2);
+    color: hsl(var(--foreground));
+  }
+  
+  /* Custom focus styles - replace default blue ring with accent color */
+  *:focus {
+    outline: none;
+  }
+  
+  *:focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+  }
+  
+  /* Remove focus ring for mouse users, keep for keyboard */
+  button:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@layer components {
+  /* Typography utilities */
+  .heading-display {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight tracking-tight;
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+  
+  .heading-large {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight;
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+  
+  .heading-section {
+    @apply text-2xl sm:text-3xl font-medium leading-snug;
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+  
+  .body-large {
+    @apply text-lg sm:text-xl leading-relaxed;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .body-base {
+    @apply text-base leading-relaxed;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .label-text {
+    @apply text-sm font-medium tracking-wide uppercase;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Container utilities - Enhanced spacing */
+  .container-narrow {
+    @apply max-w-3xl mx-auto px-6 sm:px-8 lg:px-10;
+  }
+  
+  .container-base {
+    @apply max-w-5xl mx-auto px-6 sm:px-8 lg:px-10;
+  }
+  
+  .container-wide {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-10;
+  }
+  
+  /* Section spacing - More generous */
+  .section-padding {
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+  
+  .section-padding-sm {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  
+  /* Card variants with enhanced transitions */
+  .card-elevated {
+    @apply bg-card rounded-xl border border-border/50;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow var(--transition-base), transform var(--transition-spring);
+  }
+  
+  .card-elevated:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+  }
+  
+  .card-flat {
+    @apply bg-card/50 rounded-lg border border-border/30 p-8;
+    transition: background-color var(--transition-base), border-color var(--transition-base);
+  }
+  
+  .card-flat:hover {
+    @apply bg-card border-border/50;
+  }
+  
+  /* Gradient backgrounds */
+  .bg-hero {
+    background: var(--hero-gradient);
+  }
+  
+  .bg-section {
+    background: var(--section-gradient);
+  }
+  
+  /* Text gradient for accent */
+  .text-accent-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(85 35% 45%) 100%);
+  }
+  
+  /* Subtle noise texture overlay */
+  .noise-overlay {
+    position: relative;
+  }
+  
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    pointer-events: none;
+  }
+  
+  /* Link hover effect */
+  .link-underline {
+    @apply relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-current;
+    transition: width var(--transition-base);
+  }
+  
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+  
+  /* Illustration container with soft styling */
+  .illustration-container {
+    @apply relative rounded-2xl overflow-hidden;
+    background: linear-gradient(135deg, hsl(var(--muted)) 0%, hsl(var(--card)) 100%);
+  }
+  
+  .illustration-container img {
+    @apply w-full h-full object-contain mix-blend-multiply;
+    filter: grayscale(20%) contrast(1.05);
+  }
+  
+  /* Quote block styling */
+  .quote-block {
+    @apply border-l-4 border-accent pl-6 py-2 my-8;
+  }
+  
+  .quote-block p {
+    @apply text-xl lg:text-2xl font-serif text-foreground italic leading-relaxed;
+  }
+  
+  /* Icon container with animation */
+  .icon-container {
+    @apply w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center;
+    transition: transform var(--transition-spring), background-color var(--transition-base);
+  }
+  
+  .icon-container:hover {
+    @apply bg-accent/20;
+    transform: scale(1.05);
+  }
+  
+  /* Process step styling */
+  .process-step {
+    @apply relative;
+  }
+  
+  .process-step::before {
+    content: '';
+    @apply absolute left-6 top-14 bottom-0 w-px bg-border;
+  }
+  
+  .process-step:last-child::before {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* Enhanced animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+  
+  .animate-fade-up-slow {
+    animation: fadeUp 0.9s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes fadeUp {
+    from { 
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
+
+/* Debug wrapper fix */
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+}
